@@ -27,6 +27,9 @@ const ZONES = [
   { type: 'rect', x0: 880, y0: 425, x1: 1090, y1: 545 },
   { type: 'ellipse', x: 700, y: 646, rx: 116, ry: 56 },
   { type: 'ellipse', x: 432, y: 574, rx: 98, ry: 70 },
+  // small cobblestone pads reaching the foreground lamp posts (so you can walk behind them)
+  { type: 'ellipse', x: 880, y: 646, rx: 78, ry: 46 },
+  { type: 'ellipse', x: 396, y: 646, rx: 54, ry: 42 },
 ];
 
 export function isWalkable(x, y) {
