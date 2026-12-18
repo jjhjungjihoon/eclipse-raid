@@ -2,7 +2,7 @@
 // Patch the Capacitor Android project for Eclipse Raid 3D:
 //  - sensorLandscape + hardware acceleration + GLES 2.0 feature
 //  - fullscreen immersive, keep screen on, cutout shortEdges
-//  - versionCode/versionName (0.2.0-3d)
+//  - versionCode/versionName (0.2.1-3d)
 //  - custom app icons & splash images from android-res/
 import fs from 'node:fs';
 import path from 'node:path';
@@ -44,10 +44,10 @@ if (!fs.existsSync(ANDROID)) {
 {
   const p = path.join(ANDROID, 'app/build.gradle');
   let s = read(p);
-  s = s.replace(/versionCode\s+\d+/, 'versionCode 2');
-  s = s.replace(/versionName\s+"[^"]*"/, 'versionName "0.2.0-3d"');
+  s = s.replace(/versionCode\s+\d+/, 'versionCode 3');
+  s = s.replace(/versionName\s+"[^"]*"/, 'versionName "0.2.1-3d"');
   write(p, s);
-  log('versionCode=2 versionName=0.2.0-3d');
+  log('versionCode=3 versionName=0.2.1-3d');
 }
 
 // 3) styles.xml: fullscreen immersive ---------------------------------------

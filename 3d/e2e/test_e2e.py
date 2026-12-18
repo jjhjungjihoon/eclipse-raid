@@ -247,8 +247,16 @@ with sync_playwright() as pw:
     if dist > 4.2:
         mx, my = raid_joy_world((bx - px) / dist, (bz - pz) / dist)
         page.mouse.move(jcx, jcy); page.mouse.down(); page.mouse.move(jcx + mx * jrad, jcy - my * jrad, steps=2); page.wait_for_timeout(450); page.mouse.up()
+    # software renderer can stretch the dodge animation: wait until the player can act before casting
+    page.wait_for_function("() => { const p = window.__ER.raid && window.__ER.raid.player; return p && (!p.act || (p.act.type !== 'dodge' && !(p.act.type === 'attack' && p.act.t < p.act.def.windup))); }", timeout=8000)
     rd = dbg(page)['raid']; hp_before_skill = rd['boss']['hp']
-    page.locator('#btn-skill').dispatch_event('pointerdown'); page.wait_for_timeout(900)
+    page.locator('#btn-skill').dispatch_event('pointerdown')
+    # software WebGL can run below real time: wait for the skill's wind-up to land instead of a fixed sleep
+    try:
+        page.wait_for_function(f"() => {{ const d = window.__ER.debug().raid; return d && d.boss.hp < {hp_before_skill}; }}", timeout=9000)
+    except Exception:
+        pass
+    page.wait_for_timeout(150)
     rd = dbg(page)['raid']
     check(rd['player']['skillCd'] > 0 and rd['boss']['hp'] < hp_before_skill, f"스킬(대지 가르기) 발동 → 쿨다운 {rd['player']['skillCd']}s, 보스 HP {hp_before_skill}→{rd['boss']['hp']}")
 

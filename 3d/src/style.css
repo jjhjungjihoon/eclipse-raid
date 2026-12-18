@@ -342,3 +342,179 @@ img { -webkit-user-drag: none; }
 @media (max-height: 460px) {
   .v-hint, .create-hint { display: none; }
 }
+
+/* =========================================================
+   PORTRAIT — Pickle mini-app opens upright on a phone (390×844 etc.)
+   ========================================================= */
+@media (max-aspect-ratio: 1/1) {
+  html { font-size: clamp(10px, 3.05vw, 16px); }
+
+  /* ---- 1. character creation / lobby ---- */
+  .create-header { top: 1.1%; width: 96%; }
+  .brand { font-size: 1.45rem; letter-spacing: 0.04em; }
+  .brand-sub { display: none; }
+  .create-right {
+    left: 2%; right: 2%; top: 8%; width: auto; bottom: auto; padding: 0.42rem 0.6rem;
+    display: grid; grid-template-columns: auto 1fr; column-gap: 0.55rem; row-gap: 0.02rem; align-items: center;
+    border-radius: 1rem;
+  }
+  .create-right .avatar-frame { grid-row: 1 / span 2; width: 3.3rem; height: 3.3rem; border-radius: 50%; }
+  .create-right .avatar-frame img { object-position: 50% 12%; }
+  .avatar-name { grid-column: 2; margin-top: 0; font-size: 1.02rem; line-height: 1.2; }
+  .avatar-role { grid-column: 2; margin-top: 0; font-size: 0.74rem; }
+  .avatar-desc, .avatar-stats, .avatar-weapon { display: none; }
+  .continue-card { grid-column: 1 / -1; margin-top: 0.3rem; padding: 0.35rem 0.5rem; }
+  .continue-title, .continue-info { font-size: 0.72rem; }
+  .create-left {
+    left: 2%; right: 2%; width: auto; top: 51.5%; bottom: 1.4%;
+    padding: 0.6rem 0.72rem; border-radius: 1.1rem;
+  }
+  .panel-title { font-size: 0.92rem; margin-bottom: 0.22rem; }
+  .field-label { margin: 0.24rem 0 0.16rem; font-size: 0.7rem; }
+  .hint-inline { font-size: 0.6rem; }
+  .text-input { padding: 0.36rem 0.6rem; font-size: 0.9rem; border-radius: 0.55rem; }
+  .seg { gap: 0.32rem; }
+  .seg-btn { padding: 0.3rem 0.3rem; font-size: 0.8rem; border-radius: 0.5rem; }
+  .class-grid { gap: 0.28rem; grid-template-columns: repeat(2, 1fr); }
+  .class-card { min-height: 2.55rem; padding: 0.22rem 0.34rem; gap: 0.34rem; border-radius: 0.55rem; }
+  .class-card img { width: 1.85rem; height: 1.85rem; }
+  .class-card .cc-name { font-size: 0.78rem; }
+  .class-card .cc-role { font-size: 0.58rem; }
+  .class-card .cc-diff { font-size: 0.5rem; }
+  .create-actions { margin-top: 0.38rem; }
+  .btn-primary { padding: 0.5rem 0.9rem; font-size: 0.95rem; border-radius: 0.75rem; }
+  .btn-lg { font-size: 1.02rem; padding: 0.58rem 0.9rem; border-radius: 0.9rem; }
+  .create-hint { display: none; }
+
+  /* ---- 2. village ---- */
+  .v-hud-char { left: 2%; top: 1.5%; max-width: 76%; padding: 0.32rem 0.5rem 0.32rem 0.36rem; gap: 0.42rem; }
+  .v-portrait { width: 2.6rem; height: 2.6rem; }
+  .v-char-name { font-size: 0.92rem; }
+  .v-char-sub { font-size: 0.66rem; white-space: normal; line-height: 1.3; }
+  .v-title-wrap { display: none; }
+  .v-menu { right: 2%; top: 1.5%; }
+  .v-menu .btn-ghost { padding: 0.36rem 0.56rem; font-size: 0.74rem; }
+  .v-hint { display: none; }
+  .v-prompt { bottom: 26%; max-width: 95%; padding: 0.36rem 0.4rem 0.36rem 0.65rem; gap: 0.45rem; border-radius: 0.8rem; }
+  .v-prompt-text { font-size: 0.78rem; white-space: normal; line-height: 1.3; }
+  .btn-interact { padding: 0.42rem 0.75rem; font-size: 0.82rem; border-radius: 0.65rem; white-space: nowrap; }
+  .joy { width: 8.4rem; height: 8.4rem; left: 3%; bottom: 4.5%; }
+
+  /* ---- 3. raid ---- */
+  .boss-hud { top: 0.9%; width: 96%; }
+  .boss-name { font-size: 0.74rem; white-space: normal; line-height: 1.25; }
+  .boss-name b { font-size: 0.84rem; }
+  .boss-epithet { font-size: 0.64rem; }
+  .boss-bar-wrap { padding: 0.14rem; }
+  .boss-bar { height: 1.02rem; }
+  .bar-text { font-size: 0.66rem; }
+  .boss-subrow { flex-wrap: wrap; gap: 0.26rem; margin-top: 0.2rem; }
+  .mini-label { font-size: 0.58rem; }
+  .groggy-bar { width: 3.6rem; height: 0.4rem; }
+  .boss-parts { gap: 0.16rem; flex-wrap: wrap; justify-content: center; }
+  .part-chip { font-size: 0.52rem; padding: 0.06rem 0.26rem; gap: 0.14rem; }
+  .part-chip .pbar { width: 1.4rem; height: 0.26rem; }
+  .r-timer { font-size: 0.64rem; padding: 0.06rem 0.38rem; }
+  .boss-telegraph-label { font-size: 0.68rem; margin-top: 0.16rem; min-height: 0.8rem; }
+  .player-hud { top: 13.2%; left: 2%; width: 55%; max-width: none; padding: 0.28rem 0.45rem 0.28rem 0.28rem; gap: 0.36rem; }
+  .r-portrait { width: 2.35rem; height: 2.35rem; }
+  .r-player-name { font-size: 0.68rem; }
+  .r-ult-label { font-size: 0.46rem; right: 0.25rem; }
+  .badge-shield { font-size: 0.5rem; }
+  .party-hud { top: 13.2%; right: 2%; width: 40%; max-width: none; gap: 0.18rem; }
+  .party-card { padding: 0.14rem 0.26rem 0.14rem 0.18rem; gap: 0.26rem; border-radius: 0.5rem; }
+  .party-card img { width: 1.45rem; height: 1.45rem; }
+  .party-card .pc-name { font-size: 0.54rem; }
+  .party-card .pc-role { font-size: 0.44rem; }
+  .party-card .pc-bar { height: 0.28rem; }
+  .r-toasts { top: 26.5%; width: 92%; }
+  .toast { font-size: 0.68rem; padding: 0.22rem 0.6rem; white-space: normal; text-align: center; line-height: 1.25; }
+  .r-banner { font-size: 1.65rem; top: 38%; white-space: normal; width: 94%; text-align: center; }
+  .r-revive-prompt { bottom: 31%; }
+  .revive-label { font-size: 0.72rem; }
+  .revive-bar { width: 9rem; height: 0.5rem; }
+  .r-actions { right: 2%; bottom: 2.4%; gap: 0.32rem; }
+  .r-potions { gap: 0.26rem; }
+  .btn-pot { width: 3rem; height: 3rem; border-radius: 0.65rem; }
+  .btn-pot span { font-size: 0.98rem; }
+  .btn-pot i { font-size: 0.48rem; margin-top: 0.06rem; }
+  .btn-pot b { min-width: 0.95rem; height: 0.95rem; font-size: 0.56rem; right: -0.14rem; top: -0.16rem; }
+  .r-buttons { gap: 0.3rem; }
+  .btn-round { border-width: 1.5px; }
+  .btn-round .ico { font-size: 1.2rem; }
+  .btn-round .lbl { font-size: 0.5rem; margin-top: 0.04rem; }
+  .btn-attack { width: 4.8rem; height: 4.8rem; }
+  .btn-attack .ico { font-size: 1.6rem; }
+  .btn-attack .lbl { font-size: 0.58rem; }
+  .btn-dodge { width: 3.8rem; height: 3.8rem; }
+  .btn-skill, .btn-ult { width: 4rem; height: 4rem; }
+  #ult-cd { font-size: 0.44rem; bottom: -0.1rem; }
+  .cd-overlay { font-size: 0.9rem; }
+
+  /* ---- 4. modal (forge / shop / wardrobe / dock) ---- */
+  .modal-card { width: 95%; height: 92%; border-radius: 1rem; }
+  .modal-head { padding: 0.45rem 0.55rem; gap: 0.45rem; }
+  .modal-portrait { width: 3rem; height: 3rem; border-radius: 0.65rem; }
+  .modal-title-row { font-size: 0.95rem; }
+  .modal-dialogue { font-size: 0.68rem; margin-top: 0.1rem; }
+  .modal-npc { font-size: 0.58rem; }
+  .modal-close { width: 1.9rem; height: 1.9rem; font-size: 0.85rem; }
+  .modal-body { flex-direction: column; padding: 0.5rem 0.6rem; gap: 0.5rem; }
+  .modal-side { width: 100%; flex-direction: row; gap: 0.45rem; align-items: stretch; }
+  .modal-side .avatar-frame { width: 4.8rem; height: 4.8rem; aspect-ratio: auto; flex: none; border-radius: 0.65rem; }
+  .modal-statbox { flex: 1; font-size: 0.64rem; line-height: 1.5; padding: 0.36rem 0.46rem; border-radius: 0.6rem; }
+  .modal-main { gap: 0.42rem; }
+  .section-title { font-size: 0.8rem; flex-wrap: wrap; gap: 0.1rem; }
+  .section-title small { font-size: 0.58rem; }
+  .item-row { padding: 0.36rem 0.42rem; gap: 0.42rem; flex-wrap: wrap; border-radius: 0.65rem; }
+  .item-icon { width: 1.95rem; height: 1.95rem; font-size: 0.98rem; border-radius: 0.5rem; }
+  .item-info { flex: 1 1 58%; }
+  .item-name { font-size: 0.76rem; white-space: normal; line-height: 1.25; }
+  .item-name .grade { font-size: 0.54rem; }
+  .item-desc { font-size: 0.62rem; }
+  .item-cost { font-size: 0.64rem; }
+  .item-row .btn-gold, .item-row .btn-cyan, .item-row .btn-violet { padding: 0.38rem 0.66rem; font-size: 0.74rem; margin-left: auto; border-radius: 0.55rem; }
+  .lv-pips i { width: 0.42rem; height: 0.42rem; }
+  .chip-row { gap: 0.26rem; }
+  .chip { padding: 0.28rem 0.42rem; font-size: 0.64rem; border-radius: 0.5rem; }
+  .chip .dot { width: 0.7rem; height: 0.7rem; }
+  .party-slots { grid-template-columns: repeat(4, 1fr); gap: 0.26rem; }
+  .party-slot { padding: 0.28rem 0.14rem; border-radius: 0.6rem; }
+  .party-slot img { width: 1.9rem; height: 1.9rem; }
+  .party-slot .ps-name { font-size: 0.56rem; }
+  .party-slot .ps-role { font-size: 0.46rem; }
+  .raid-choice { grid-template-columns: 1fr; gap: 0.32rem; }
+  .choice-card { padding: 0.42rem 0.52rem; border-radius: 0.65rem; }
+  .choice-card .ch-title { font-size: 0.78rem; }
+  .choice-card .ch-sub { font-size: 0.6rem; }
+  .boss-card { padding: 0.42rem 0.5rem; gap: 0.45rem; border-radius: 0.7rem; }
+  .boss-card .bc-icon { font-size: 1.6rem; }
+  .boss-card .bc-name { font-size: 0.8rem; }
+  .boss-card .bc-sub { font-size: 0.6rem; }
+  .party-code-row { gap: 0.35rem; }
+  .code-box { font-size: 0.92rem; padding: 0.26rem 0.5rem; letter-spacing: 0.12em; }
+  .code-input { width: 5.4rem; font-size: 0.82rem; padding: 0.34rem 0.4rem; }
+  .btn-launch { font-size: 0.92rem; padding: 0.52rem 0.8rem; border-radius: 0.8rem; }
+  .modal-toast { font-size: 0.68rem; white-space: normal; max-width: 90%; text-align: center; }
+
+  /* ---- 5. result overlay ---- */
+  .result-card { width: 94%; max-height: 92%; padding: 0.75rem 0.75rem 0.85rem; border-radius: 1rem; }
+  .result-title { font-size: 1.5rem; }
+  .result-sub { font-size: 0.7rem; }
+  .result-stats { grid-template-columns: repeat(2, 1fr); gap: 0.32rem; }
+  .result-stat { padding: 0.32rem 0.3rem; }
+  .result-stat .rs-label { font-size: 0.56rem; }
+  .result-stat .rs-value { font-size: 0.88rem; }
+  .reward-grid { gap: 0.32rem; }
+  .reward-item { font-size: 0.68rem; padding: 0.26rem 0.45rem; gap: 0.28rem; }
+  .reward-item span { font-size: 0.95rem; }
+  .mvp-row { font-size: 0.68rem; }
+  .party-result-list { grid-template-columns: 1fr; gap: 0.24rem; font-size: 0.64rem; }
+  .party-result-row { padding: 0.24rem 0.42rem; }
+  .result-actions { margin-top: 0.5rem; }
+
+  /* ---- loading ---- */
+  .loading-box { width: 84%; }
+  .loading-logo { font-size: 1.65rem; }
+  .loading-text { font-size: 0.74rem; }
+}

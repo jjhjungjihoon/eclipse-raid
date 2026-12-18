@@ -1793,12 +1793,16 @@ export class RaidBattle {
   applyCamera(camera, dt) {
     const cam = this.cam;
     const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
-    const ox = Math.sin(cam.yaw) * cp * cam.dist, oz = Math.cos(cam.yaw) * cp * cam.dist, oy = sp * cam.dist;
+    // upright phone (Pickle mini-app): pull the camera back so the party & boss fit the narrow view
+    const portrait = window.innerHeight > window.innerWidth * 1.05;
+    const dist = cam.dist * (portrait ? 1.28 : 1);
+    const ox = Math.sin(cam.yaw) * cp * dist, oz = Math.cos(cam.yaw) * cp * dist, oy = sp * dist;
     const sh = cam.shake;
     const sx = (Math.random() - 0.5) * sh * 0.9, sy = (Math.random() - 0.5) * sh * 0.7, sz = (Math.random() - 0.5) * sh * 0.9;
     let cx2 = cam.target.x + ox + sx, cz2 = cam.target.z + oz + sz;
     const cr = Math.hypot(cx2, cz2);
-    if (cr > 19.4) { cx2 = cx2 / cr * 19.4; cz2 = cz2 / cr * 19.4; }
+    const maxR = portrait ? 23.5 : 19.4;
+    if (cr > maxR) { cx2 = cx2 / cr * maxR; cz2 = cz2 / cr * maxR; }
     camera.position.set(cx2, cam.target.y + oy + sy, cz2);
     camera.lookAt(cam.target.x + sx * 0.3, cam.target.y + 2.6 + sy * 0.3, cam.target.z);
   }

@@ -3,7 +3,7 @@ name: ⚔️ Build Eclipse Raid 3D APK
 # Eclipse Raid 3D (Three.js + Vite + Capacitor Android)
 #  - 3d/** 변경 푸시 또는 Actions 탭의 Run workflow 로 실행
 #  - npm ci → vite build → cap add android → patch-android → gradlew assembleDebug
-#  - 성공 시 Artifact(eclipse-raid-3d-debug-apk) + Release v0.2.0-3d 에 APK 첨부
+#  - 성공 시 Artifact(eclipse-raid-3d-debug-apk) + Release v0.2.1-3d 에 APK 첨부
 
 on:
   push:
@@ -84,16 +84,16 @@ jobs:
       - name: 📦 APK 파일명 정리
         working-directory: 3d
         run: |
-          cp android/app/build/outputs/apk/debug/app-debug.apk "eclipse-raid-v0.2.0-3d-debug.apk"
-          ls -la eclipse-raid-v0.2.0-3d-debug.apk
-          echo "APK_SIZE=$(stat -c%s eclipse-raid-v0.2.0-3d-debug.apk)" >> "$GITHUB_ENV"
+          cp android/app/build/outputs/apk/debug/app-debug.apk "eclipse-raid-v0.2.1-3d-debug.apk"
+          ls -la eclipse-raid-v0.2.1-3d-debug.apk
+          echo "APK_SIZE=$(stat -c%s eclipse-raid-v0.2.1-3d-debug.apk)" >> "$GITHUB_ENV"
           cd dist && zip -qr ../eclipse-raid-3d-web-preview.zip . && cd ..
 
       - name: 📤 APK 아티팩트 업로드
         uses: actions/upload-artifact@v4
         with:
           name: eclipse-raid-3d-debug-apk
-          path: 3d/eclipse-raid-v0.2.0-3d-debug.apk
+          path: 3d/eclipse-raid-v0.2.1-3d-debug.apk
           retention-days: 30
 
       - name: 📤 웹 프리뷰(dist) 아티팩트 업로드
@@ -103,15 +103,20 @@ jobs:
           path: 3d/eclipse-raid-3d-web-preview.zip
           retention-days: 30
 
-      - name: 🚀 GitHub Release (v0.2.0-3d) 에 APK 첨부
+      - name: 🚀 GitHub Release (v0.2.1-3d) 에 APK 첨부
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.2.0-3d
-          name: "Eclipse Raid v0.2.0-3d — Three.js 3D 액션 RPG (마을 + 펜리르 레이드)"
+          tag_name: v0.2.1-3d
+          name: "Eclipse Raid v0.2.1-3d — Three.js 3D 액션 RPG (마을 + 펜리르 레이드)"
           prerelease: false
           make_latest: true
           body: |
-            ## ⚔️ Eclipse Raid v0.2.0-3d — Three.js 3D 액션 RPG
+            ## ⚔️ Eclipse Raid v0.2.1-3d — Three.js 3D 액션 RPG (애니메이션풍 3D 피규어 개편)
+
+            **v0.2.1-3d 업데이트** — 3D 캐릭터를 애니메이션풍 3D 피규어(SD~5.2등신)로 전면 개편했습니다.
+            - 부드러운 곡면 얼굴 + 캔버스 텍스처 애니메이션 눈(홍채 그라데이션·하이라이트·속눈썹·눈썹·입) — 남/여 성별 구분
+            - 3D 헤어(앞머리·옆머리·긴 뒷머리·트윈테일·포니테일·후드)·곡면 갑옷/플레어 스커트/롱코트·망토·무기 디테일
+            - 피클 미니앱용 IIFE 단일 번들(`npm run build:mini` → `dist-mini/`)로 `type="module"` 차단으로 인한 로딩 0% 멈춤 해결 + 세로(portrait) 화면 UI 대응
 
             순수 2D 네이티브 프로토타입(v0.1.0-proto)을 **Three.js 3D 액션 RPG**로 전면 개편한 버전입니다.
             **Capacitor Android APK**(가로 고정 `sensorLandscape`, 풀스크린) + **웹 프리뷰(dist)** 로 동작합니다.
@@ -133,8 +138,8 @@ jobs:
             - 클리어 시 골드 + 전리품 → 마을 귀환 → 대장간 제작/강화로 이어지는 순환 루프
 
             ### 📲 설치
-            `eclipse-raid-v0.2.0-3d-debug.apk` (Android 6.0+ / API 23+, debug 서명 · 테스트용 · 패키지 `com.eclipse.raid3d`)
+            `eclipse-raid-v0.2.1-3d-debug.apk` (Android 6.0+ / API 23+, debug 서명 · 테스트용 · 패키지 `com.eclipse.raid3d`)
 
             > 파티 코드는 서버 없이 기기 로컬에서 시뮬레이션되며, 빈 자리는 AI 동료가 채웁니다.
-          files: 3d/eclipse-raid-v0.2.0-3d-debug.apk
+          files: 3d/eclipse-raid-v0.2.1-3d-debug.apk
           fail_on_unmatched_files: true

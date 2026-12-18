@@ -68,6 +68,10 @@ with sync_playwright() as pw:
     page.wait_for_function('() => window.__ER.raid', timeout=10000)
     page.wait_for_function("() => window.__ER.debug().raid.state === 'fighting'", timeout=40000)
     log('raid fighting')
+    # closer, lower battle camera for a readable figure shot (screenshot-only tweak)
+    page.evaluate("() => { const r = window.__ER.raid; r.cam.dist = 10.4; r.cam.pitch = 0.42; }")
+    page.wait_for_timeout(700)
+    save(page, '3d_battle.png')  # opening clash: party approaching the boss
     # battle bot until good shot
     shot = False
     t0 = time.time(); last_a = 0; last_s = 0; last_u = 0; n_attacks = 0
@@ -90,19 +94,18 @@ with sync_playwright() as pw:
                 page.locator('#btn-attack').dispatch_event('pointerdown'); last_a = time.time(); n_attacks += 1
         tgs = [t for t in rd['telegraphs'] if not t['fired']]
         # ideal moment: a windup telegraph visible on the ground, damage numbers popping, some boss damage done (more action)
-        if tgs and rd['floatingCount'] >= 2 and (time.time() - last_a) < 0.45 and n_attacks >= 6:
+        if tgs and rd['floatingCount'] >= 2 and (time.time() - last_a) < 0.45 and n_attacks >= 4:
             wind = tgs[0]
             if wind['t'] > wind['windup'] * 0.35 and wind['t'] < wind['windup'] * 0.95:
                 page.wait_for_timeout(60)
-                save(page, '3d_battle.png')
+                page.screenshot(path=os.path.join(SHOTS, 'battle_action.png'))  # keeps the clean opening-clash 3d_battle.png
                 shot = True
-                log('battle shot: tele', [(t['type'], t['t'], t['windup']) for t in tgs], 'boss', boss['hp'], 'floats', rd['floatingCount'])
+                log('battle action shot: tele', [(t['type'], t['t'], t['windup']) for t in tgs], 'boss', boss['hp'], 'floats', rd['floatingCount'])
         if time.time() - t0 > 30 and not shot and n_attacks == 0:
             pass
         page.wait_for_timeout(110)
     if not shot:
-        save(page, '3d_battle.png')
-        log('fallback battle shot')
+        log('no action moment captured (opening clash shot kept)')
     log('ERRORS', len(errors), errors[:3])
     browser.close()
 srv.shutdown()

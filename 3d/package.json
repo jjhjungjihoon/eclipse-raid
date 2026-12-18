@@ -1,7 +1,7 @@
 {
   "name": "eclipse-raid-3d",
   "private": true,
-  "version": "0.2.0",
+  "version": "0.2.1",
   "type": "module",
   "description": "Eclipse Raid 3D — Three.js 3D action RPG (village + Fenrir raid) for Capacitor Android",
   "scripts": {
@@ -11,7 +11,8 @@
     "cap:add": "cap add android",
     "cap:sync": "cap sync android",
     "android:patch": "node scripts/patch-android.mjs",
-    "android:build": "cd android && ./gradlew --no-daemon assembleDebug"
+    "android:build": "cd android && ./gradlew --no-daemon assembleDebug",
+    "build:mini": "vite build --config vite.mini.config.js"
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",

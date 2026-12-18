@@ -1,4 +1,4 @@
-# ⚔️ Eclipse Raid 3D — v0.2.0-3d
+# ⚔️ Eclipse Raid 3D — v0.2.1-3d
 
 > **라그나로크가 신들을 삼킨 뒤, 무지개다리 비프로스트는 두 동강 났다.**
 > 버려진 미드가르드의 전사들이 끊어진 다리를 건너 아스가르드 성채로 향한다.
@@ -7,9 +7,9 @@
 기존 2D 네이티브 프로토타입(`v0.1.0-proto`, Kotlin + SurfaceView)을 **Three.js 3D 액션 RPG**로 전면 개편한 버전입니다.
 **Vite + Three.js + Capacitor Android** 구성이며, 가로 고정(`sensorLandscape`) 풀스크린 APK 와 웹 프리뷰(`dist/`)로 동작합니다.
 
-- 패키지: `com.eclipse.raid3d` · 앱 이름: **Eclipse Raid 3D** · 버전: `0.2.0-3d` (`versionCode 2`)
+- 패키지: `com.eclipse.raid3d` · 앱 이름: **Eclipse Raid 3D** · 버전: `0.2.1-3d` (`versionCode 3`)
 - 웹 번들: `dist/` (`npm run build`) — 정적 서버로 바로 서빙 가능 (피클 미니앱 배포용)
-- APK: GitHub Release `v0.2.0-3d` → `eclipse-raid-v0.2.0-3d-debug.apk`
+- APK: GitHub Release `v0.2.1-3d` → `eclipse-raid-v0.2.1-3d-debug.apk`
 
 ---
 
@@ -49,7 +49,7 @@ npm run preview    # dist 미리보기
 ### Android APK (GitHub Actions)
 `.github/workflows/build-3d.yml` 이 `3d/**` 푸시 시 자동 실행됩니다.
 `npm ci → vite build → npx cap add android → node scripts/patch-android.mjs → npx cap sync android → ./gradlew assembleDebug`
-→ Artifact `eclipse-raid-3d-debug-apk` + Release **`v0.2.0-3d`** 에 APK 첨부.
+→ Artifact `eclipse-raid-3d-debug-apk` + Release **`v0.2.1-3d`** 에 APK 첨부.
 
 로컬에서 Android 프로젝트를 만들 때:
 ```bash

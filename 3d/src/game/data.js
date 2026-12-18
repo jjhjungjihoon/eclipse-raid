@@ -1,6 +1,6 @@
 // ⚔️ Eclipse Raid 3D — game data (classes, attacks, cosmetics, forge, shop, balance)
 
-export const APP_VERSION = 'v0.2.0-3d';
+export const APP_VERSION = 'v0.2.1-3d';
 export const APP_TITLE = 'ECLIPSE RAID 3D';
 export const APP_TAGLINE = '끊어진 비프로스트 — 미드가르드 전초기지 & 아스가르드 성채 원정';
 export const STAGE_NAME = '원정 1 · 아스가르드 성채 폐허';

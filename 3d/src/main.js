@@ -134,9 +134,20 @@ const studio = (() => {
     pedRing2.rotation.z = -t * 0.3;
   }
   function applyCamera(cam) {
-    cam.fov = 42; cam.updateProjectionMatrix();
-    cam.position.copy(camPos);
-    cam.lookAt(camLook);
+    const w = window.innerWidth, h = window.innerHeight;
+    const portrait = h > w * 1.05;
+    cam.fov = 42;
+    if (portrait) {
+      // upright phone (Pickle mini-app): pull back and lift the figure into the upper half
+      cam.position.set(-0.55, 2.05, 8.0);
+      cam.lookAt(-0.55, 1.16, 0);
+      cam.setViewOffset(w, h, 0, Math.round(h * 0.115), w, h);
+    } else {
+      if (cam.view && cam.view.enabled) cam.clearViewOffset();
+      cam.position.copy(camPos);
+      cam.lookAt(camLook);
+      cam.updateProjectionMatrix();
+    }
   }
   return {
     scene, setCharacter, update, applyCamera,
@@ -714,6 +725,7 @@ function updateVillage(dt, t) {
   vs.camTarget.z += (vs.z - vs.camTarget.z) * Math.min(1, dt * 7);
   vs.camTarget.y = 1.3;
   const cp = Math.cos(vs.camPitch), sp = Math.sin(vs.camPitch);
+  if (camera.view && camera.view.enabled) camera.clearViewOffset();
   camera.fov = 50; camera.updateProjectionMatrix();
   camera.position.set(
     vs.camTarget.x + Math.sin(vs.camYaw) * cp * vs.camDist,
@@ -1054,6 +1066,7 @@ function frame(nowMs) {
       raidInput.moveX = joyRaid.x; raidInput.moveY = joyRaid.y;
       if (!$('result-root').classList.contains('hidden')) { raidInput.moveX = 0; raidInput.moveY = 0; }
       raid.update(dt, raidInput);
+      if (camera.view && camera.view.enabled) camera.clearViewOffset();
       raid.applyCamera(camera, dt);
       updateRaidHud();
       renderer.render(raid.scene, camera);
