@@ -1,87 +1,42 @@
-# ⚔️ Eclipse Raid — v0.1.0-proto
+# ⚔️ Eclipse Raid — Releases
 
 > **라그나로크가 신들을 삼킨 뒤, 무지개다리 비프로스트는 두 동강 났다.**
 > 버려진 미드가르드의 전사들이 끊어진 다리를 건너 아스가르드 성채로 향한다.
 > 신화의 유물을 손에 넣어라 — 폐허의 문을 지키는 것은, 사슬을 끊고 풀려난 거대 늑대 ‘펜리르’다.
 
-순수 안드로이드 네이티브(**Kotlin + SurfaceView/Canvas + Android View/XML**, 웹뷰/Capacitor 없음)로 만든
-2D 쿼터뷰 4인 파티 보스 레이드 프로토타입.
+| 버전 | 위치 | 스택 | Release / APK |
+|---|---|---|---|
+| **v0.3.0-asgard (현재, 최신)** | [`asgard/`](asgard/README.md) | **HTML5 Canvas 2D 쿼터뷰** + Vite + Capacitor 7 (WebGL 의존 0) | Release `v0.3.0-asgard` → `eclipse-raid-v0.3.0-asgard-debug.apk` |
+| v0.2.1-3d | [`3d/`](3d/README.md) | Three.js WebGL 3D + Vite + Capacitor 7 | Release `v0.2.1-3d` → `eclipse-raid-v0.2.1-3d-debug.apk` |
+| v0.1.0-proto | 루트 (`app/`, Gradle Kotlin DSL) | Kotlin + SurfaceView 네이티브 프로토타입 | Release `v0.1.0-proto` |
 
-- 가로 고정(`sensorLandscape`) · `minSdk 26` · `targetSdk 35` · Gradle Kotlin DSL
-- 패키지: `com.eclipse.raid`
+## ⚔️ v0.3.0-asgard — 아스가르드풍 2D 쿼터뷰 전면 개편 (현재)
 
-## 첫 레이드
+3D(WebGL) 빌드를 **순수 HTML5 Canvas 2D 쿼터뷰 액션 RPG**로 전면 새로 만들었습니다.
+**WebGL 의존성이 0**이라 피클 미니앱 WebView와 Android APK 모두에서 부드럽게 동작합니다.
 
-| 항목 | 내용 |
-|---|---|
-| 스테이지 | 원정 1 · 아스가르드 성채 폐허 |
-| 보스 | **사슬 끊긴 펜리르 (Fenrir, Unbound)** — 아스가르드 성채 폐허를 지키는 거대 늑대 괴수 |
-| 부위 파괴 | 송곳니 · 사슬 갑옷 · 앞발 사슬 |
-| 붉은 장판 패턴 | 사슬 물어뜯기(부채꼴 베기) · 파멸의 할퀴기(원형 충격파) · 사슬 끊긴 돌진(돌진 경로) · 사냥감 표식(추격 강습, 2페이즈) |
-| 기믹 | 그로기 게이지, 부위 파괴 시 경직+피해 증가, 50% 이하 광폭화(2페이즈) |
+- **6직업 × 4포즈 투명 스프라이트 시트**(대검 여전사 · 쌍검 어쌔신 · 배틀 메이지 · 궁수 · 방패 탱커 · 전투 성직자) + 2포즈 「사슬 끊긴 펜리르」 보스 스프라이트
+- **미드가르드 광장**(승인된 2D 쿼터뷰 마을 맵): 🔨 대장간 · 🧪 잡화상점 · 👗 옷장 · 🌀 차원문(원정 출격)
+- **원정 1 · 아스가르드 성채 폐허**: 4인 AI 파티 vs 펜리르 — 부위 파괴 3곳(송곳니/사슬 갑옷/앞발 사슬), 그로기, 50% 광폭화, 장판 예고 4종, 공격·스킬·회피·궁극기·포션·부활, 데미지 숫자, localStorage 저장
+- **2.5D 입체감**: 발 기준 Y축 깊이 정렬(등불·차원문 링·동료·보스·전경 요소 가림), 접지 그림자·스쿼시/스트레치, 화로·등불·차원문 조명과 불티/먼지 파티클, 슬래시 궤적·히트스톱·카메라 셰이크·등각 투영 장판
+- **반응형**: 세로 390×844(피클 미니앱) · 가로 1280×720(APK·데스크톱)
+- 빌드: `asgard/dist/` (APK용 module) · `asgard/dist-mini/` (피클 미니앱용 IIFE 단일 번들, 약 2.9MB)
+- APK: Release **`v0.3.0-asgard`** → `eclipse-raid-v0.3.0-asgard-debug.apk` (패키지 `com.eclipse.raid3d` — 기존 Eclipse Raid 앱 업데이트, 세로/가로 자동 회전)
 
-## 구현된 기능
+자세한 내용·구조·E2E 검증은 [`asgard/README.md`](asgard/README.md) 를 참고하세요.
 
-### 1. 아바타 & 옷장
-- 고해상도 애니메이션풍 전신 아바타 3종(`app/src/main/res/drawable/raid_avatar_*.png`)을 로비·직업 선택·파티 방·HUD 초상화에 사용
-- 같은 아트에서 배경을 제거해 만든 투명 전장 스프라이트(`battle_*.png`)와 초상화 크롭(`portrait_*.png`)
-- **옷장/장비 탭** — 무기 스킨(클래스별 5종, 일반~신화 등급), 갑옷 컬러 테마 6종, 날개/오라 8종을 바꾸면
-  로비 초상화 프레임/오라/날개와 인게임 캐릭터 외형·오라·공격 이펙트 색에 즉시 반영
+---
 
-### 2. 전투 (마영전 스타일 쿼터뷰 보스 레이드)
-- 좌측 **360° 플로팅 가상 조이스틱**, 우측 버튼 4종
-  - 기본 공격(대검 3연타 / 쌍검 4연타 / 메이지 원거리 비전탄)
-  - 회피 구르기(스태미나 소모 · 무적 프레임 · 잔상)
-  - 스킬 1 '부위 파괴' 강공격(쿨다운)
-  - 스킬 2 '궁극기'(게이지 100%)
-- 보스 HUD: HP 바 · 그로기 게이지 · 부위별 내구도 칩(파괴 시 ✕)
-- 붉은 장판 예고 → 발동 타격, 피격/크리티컬 데미지 플로팅 텍스트, 경직, 화면 흔들림
+## 이전 버전
 
-### 3. 4인 파티
-- **즉시 출격**: 플레이어 1명 + AI 파티원 3명(대검 탱커 · 쌍검 근접 딜러 · 메이지 원거리 딜러)
-- AI: 직업별 역할 위치(전면 탱 / 측면 딜 / 후방 원거리 + 카이팅), 장판 감지 → 이탈·구르기 회피, 연타·스킬·궁극기 사용,
-  쓰러진 아군(플레이어 포함)에게 달려가 부활
-- **파티 방**: 방 만들기(6자리 코드 발급, `0/O/1/I` 제외 알파벳) · 코드로 참가 · 코드 복사 · AI 용병 채우기 · 레이드 시작
-  (프로토타입에서는 서버 없이 기기 로컬에서 방을 시뮬레이션)
+- **v0.2.1-3d** — Three.js 3D 액션 RPG (애니메이션풍 3D 피규어 개편, 피클 미니앱 IIFE·세로 화면 대응) → [`3d/README.md`](3d/README.md)
+- **v0.1.0-proto** — Kotlin + SurfaceView 네이티브 2D 쿼터뷰 4인 파티 보스 레이드 프로토타입 (루트 `app/` 모듈, `com.eclipse.raid`, 가로 고정)
+  - 스테이지: 원정 1 · 아스가르드 성채 폐허 / 보스: 사슬 끊긴 펜리르 (Fenrir, Unbound)
+  - 부위 파괴: 송곳니 · 사슬 갑옷 · 앞발 사슬 / 패턴: 사슬 물어뜯기 · 파멸의 할퀴기 · 사슬 끊긴 돌진 · 사냥감 표식 / 그로기 · 50% 광폭화
+  - 옷장(무기 스킨·갑옷 테마·날개/오라), 360° 플로팅 조이스틱, 4인 파티
 
-### 4. 화면 구성
-- `LobbyActivity` — 라이브 아바타 쇼케이스 + 3줄 프롤로그 + 즉시 출격/파티 방/직업 선택/옷장
-- `ClassSelectActivity` — 3직업 카드(아트·역할·스탯·스킬)
-- `WardrobeActivity` — 무기/갑옷/날개 칩 + 실시간 아바타 미리보기
-- `PartyRoomActivity` — 파티 코드 발급/참가 + 4인 슬롯
-- `BattleActivity` — `BattleSurfaceView`(게임 루프) + 일시정지/결과 다이얼로그(XML)
-- 프로필(직업·장비·골드·클리어 기록)은 SharedPreferences에 저장
+## CI (GitHub Actions)
 
-## 구조
-
-```
-app/src/main/java/com/eclipse/raid/
-  core/        순수 Kotlin 게임 시뮬레이션 (Android 의존 없음 → JVM 단위 테스트)
-    Vec2.kt Geometry.kt          좌표·아레나·장판 도형(부채꼴/원/직선 레인)
-    Models.kt                    클래스·스탯·공격 테이블·밸런스 상수·스토리 텍스트
-    Wardrobe.kt                  코스메틱(무기 스킨/갑옷 테마/날개·오라)·색조 행렬
-    Fighter.kt Boss.kt Events.kt 전투원·펜리르(부위)·이벤트/파티클
-    RaidWorld.kt                 전투 시뮬레이션(스태거·그로기·부위 파괴·부활·승패)
-    AIController.kt              AI 파티원(역할 위치·장판 회피·부활·스킬)
-    PartyRoom.kt ProfileCodec.kt 파티 방 코드/슬롯·프로필 직렬화
-  battle/
-    Art.kt                       비트맵 로딩/캐시
-    BattleRenderer.kt            SurfaceView/Canvas 렌더러(아레나·캐릭터·이펙트·HUD)
-    BattleSurfaceView.kt         60fps 게임 루프 + 멀티터치 입력
-    VectorIcons.kt Hud.kt        HUD 벡터 아이콘·터치 상태
-  ui/
-    LobbyActivity.kt ClassSelectActivity.kt WardrobeActivity.kt
-    PartyRoomActivity.kt BattleActivity.kt AvatarShowcaseView.kt BaseGameActivity.kt
-  data/ProfileStore.kt
-app/src/test/java/com/eclipse/raid/   JVM 유닛 테스트 35개
-```
-
-## 빌드 · 테스트
-
-```bash
-./gradlew test            # JVM 유닛 테스트 (core 시뮬레이션·기하·옷장·파티방·AI)
-./gradlew assembleDebug   # app/build/outputs/apk/debug/app-debug.apk
-```
-
-GitHub Actions(`.github/workflows/android-build.yml`)가 `main` 푸시마다
-`./gradlew test assembleDebug`를 실행하고, APK를 아티팩트와 Release **v0.1.0-proto** 에 첨부합니다.
+- `.github/workflows/build-asgard.yml` — `asgard/**` 푸시 시 Canvas 2D 웹 빌드 + Android debug APK 빌드 → Release `v0.3.0-asgard`
+- `.github/workflows/build-3d.yml` — `3d/**` 푸시 시 Three.js 빌드 + APK → Release `v0.2.1-3d`
+- `.github/workflows/android-build.yml` — 루트 네이티브 프로토타입 (`./gradlew test assembleDebug`) → Release `v0.1.0-proto`

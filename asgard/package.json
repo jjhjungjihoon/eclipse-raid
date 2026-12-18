@@ -1,0 +1,26 @@
+{
+  "name": "eclipse-raid-asgard",
+  "private": true,
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Eclipse Raid — Asgard 2D quarter-view action RPG (HTML5 Canvas 2D + Vite + Capacitor Android)",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 5173",
+    "build": "vite build",
+    "build:mini": "vite build --config vite.mini.config.js",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "cap:add": "cap add android",
+    "cap:sync": "cap sync android",
+    "android:patch": "node scripts/patch-android.mjs",
+    "android:build": "cd android && ./gradlew --no-daemon assembleDebug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.3",
+    "@capacitor/app": "^7.0.2",
+    "@capacitor/core": "^7.4.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.3",
+    "vite": "^7.2.2"
+  }
+}

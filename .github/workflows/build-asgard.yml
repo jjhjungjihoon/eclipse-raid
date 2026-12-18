@@ -1,0 +1,142 @@
+name: ⚔️ Build Eclipse Raid ASGARD APK
+
+# Eclipse Raid ASGARD (HTML5 Canvas 2D + Vite + Capacitor Android)
+#  - asgard/** 변경 푸시 또는 Actions 탭의 Run workflow 로 실행
+#  - npm ci → vite build (dist) → vite build --config vite.mini.config.js (dist-mini) → cap add android → patch-android → gradlew assembleDebug
+#  - 성공 시 Artifact(eclipse-raid-asgard-debug-apk) + Release v0.3.0-asgard 에 APK 첨부
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'asgard/**'
+      - '.github/workflows/build-asgard.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eclipse-raid-asgard-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-asgard:
+    name: Build Asgard 2D Web + Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🟢 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: asgard/package-lock.json
+
+      - name: 📦 Install npm deps
+        working-directory: asgard
+        run: npm ci --no-audit --no-fund
+
+      - name: 🏗️ Vite build (Canvas 2D bundle → dist/)
+        working-directory: asgard
+        run: npm run build
+
+      - name: 🏗️ Vite mini-app IIFE build (dist-mini/)
+        working-directory: asgard
+        run: npm run build:mini
+
+      - name: 📱 Capacitor Android 플랫폼 추가
+        working-directory: asgard
+        run: npx cap add android
+
+      - name: 🩹 Android 패치 (풀스크린 · 화면회전 · 아이콘/스플래시 · 버전 0.3.0-asgard)
+        working-directory: asgard
+        run: node scripts/patch-android.mjs
+
+      - name: 🔄 웹 자산 동기화 (dist → android assets)
+        working-directory: asgard
+        run: npx cap sync android
+
+      - name: ☕ Java 21 (Capacitor 7 요구)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 🤖 Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: 📦 SDK 패키지 · 라이선스 (platform 35 / build-tools 35)
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+
+      - name: 🔧 gradlew 권한
+        working-directory: asgard/android
+        run: chmod +x gradlew
+
+      - name: 🔨 assembleDebug
+        working-directory: asgard/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: 📦 APK 파일명 정리
+        working-directory: asgard
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "eclipse-raid-v0.3.0-asgard-debug.apk"
+          ls -la eclipse-raid-v0.3.0-asgard-debug.apk
+          echo "APK_SIZE=$(stat -c%s eclipse-raid-v0.3.0-asgard-debug.apk)" >> "$GITHUB_ENV"
+          cd dist && zip -qr ../eclipse-raid-asgard-web-preview.zip . && cd ..
+          cd dist-mini && zip -qr ../eclipse-raid-asgard-mini-preview.zip . && cd ..
+
+      - name: 📤 APK 아티팩트 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: eclipse-raid-asgard-debug-apk
+          path: asgard/eclipse-raid-v0.3.0-asgard-debug.apk
+          retention-days: 30
+
+      - name: 📤 웹 프리뷰(dist) 아티팩트 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: eclipse-raid-asgard-web-preview
+          path: |
+            asgard/eclipse-raid-asgard-web-preview.zip
+            asgard/eclipse-raid-asgard-mini-preview.zip
+          retention-days: 30
+
+      - name: 🚀 GitHub Release (v0.3.0-asgard) 에 APK 첨부
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.3.0-asgard
+          name: "Eclipse Raid v0.3.0-asgard — 2D 쿼터뷰 아스가르드 액션 RPG (HTML5 Canvas 2D)"
+          prerelease: false
+          make_latest: true
+          body: |
+            ## ⚔️ Eclipse Raid v0.3.0-asgard — 아스가르드풍 2D 쿼터뷰 전면 개편
+
+            WebGL(Three.js) 3D 빌드를 **순수 HTML5 Canvas 2D 쿼터뷰 액션 RPG**로 전면 새로 만들었습니다.
+            **WebGL 의존성 0** — 피클 미니앱 WebView와 Android APK 어디서나 부드럽게 동작합니다.
+
+            ### 🎨 비주얼 — 아스가르드풍 2D 쿼터뷰
+            - **6직업 4포즈 스프라이트**(대검 여전사 · 쌍검 어쌔신 · 배틀 메이지 · 궁수 · 방패 탱커 · 전투 성직자): 대기 · 걷기 2포즈 · 공격, 그린스크린 생성 → 크로마키 + 디스필 + 연결요소 분할로 배경 흔적 0의 투명 PNG 스프라이트 시트
+            - **미드가르드 광장**: 승인된 2D 쿼터뷰 마을 일러스트를 맵으로 사용 — 대장간(왼쪽) · 잡화상점(오른쪽) · 옷장(재봉사) · 중앙 푸른 룬 차원문
+            - **아스가르드 성채 폐허 레이드 아레나**: 2D 쿼터뷰 성채 폐허 배경 + 2포즈 「사슬 끊긴 펜리르」 보스 스프라이트
+            - **2.5D 입체감**: 발 기준 Y축 깊이 정렬(기둥·등불·차원문 링·동료·플레이어·보스가 앞뒤로 자연스럽게 가림), 접지 그림자·스쿼시/스트레치, 대장간 화로·등불·차원문 광원과 불티/먼지 파티클, 슬래시 궤적·히트스톱·카메라 셰이크·등각 투영 장판 예고
+
+            ### 🎮 게임 루프
+            - **캐릭터 생성** — 이름 · 남/여 · 6직업(실시간 2D 프리뷰 애니메이션)
+            - **미드가르드 광장** — 가상 조이스틱 + 땅 탭 이동, 4프레임 걷기 사이클 · 좌우 반전 · 4개 NPC 거점 프롬프트
+            - **4개 거점** — 🔨 대장간(무기 제작·방어구·강화 +5) / 🧪 잡화상점(포션·부활 깃털) / 👗 옷장(무기 스킨·갑옷 테마·날개/오라) / 🌀 차원문(파티 코드·4인 AI 파티·솔로 출격)
+            - **원정 1 · 사슬 끊긴 펜리르** — 4인 AI 파티, 부위 파괴 3곳(송곳니/사슬 갑옷/앞발 사슬), 그로기, 50% 광폭화, 4종 장판 예고(부채꼴·원형·돌진 레인·사냥감 표식), 공격·스킬·회피·궁극기·포션·부활, 데미지 숫자, localStorage 저장
+            - **반응형** — 세로 390×844(피클 미니앱) · 가로 1280×720(APK·데스크톱) 모두 지원
+
+            ### 📲 설치
+            `eclipse-raid-v0.3.0-asgard-debug.apk` (Android 6.0+ / API 23+, debug 서명 · 테스트용 · 패키지 `com.eclipse.raid3d` — 기존 Eclipse Raid 앱을 덮어쓰는 업데이트, 세로/가로 자동 회전)
+          files: asgard/eclipse-raid-v0.3.0-asgard-debug.apk
+          fail_on_unmatched_files: true
