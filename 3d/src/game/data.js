@@ -134,7 +134,7 @@ export const CLASSES = [
       A({ name: '연속 철퇴', windup: 0.16, active: 0.10, recover: 0.26, damage: 138, partMul: 0.14, stagger: 10, range: 2.8, halfAngle: 68, moveForward: 0.3 }),
       A({ name: '축복 강타', windup: 0.24, active: 0.14, recover: 0.38, damage: 215, partMul: 0.26, stagger: 22, range: 2.9, halfAngle: 74, moveForward: 0.3 }),
     ],
-    skill: A({ name: '치유의 빛', windup: 0.35, active: 0.10, recover: 0.40, damage: 180, partMul: 0.50, stagger: 40, mode: 'heal', range: 7.5, healRatio: 0.32, healRadius: 12, cooldown: 7.0 }),
+    skill: A({ name: '치유의 빛', windup: 0.35, active: 0.10, recover: 0.40, damage: 180, partMul: 0.50, stagger: 40, mode: 'heal', range: 7.5, healRatio: 0.26, healRadius: 12, cooldown: 8.5 }),
     ult: A({ name: '심판의 성광', windup: 0.75, active: 0.15, recover: 0.60, damage: 850, partMul: 0.35, stagger: 100, mode: 'hazard', target: 'bossOrFacing', range: 12, hazardRadius: 4.2, hazardDelay: 0.4, ticks: 1, allParts: true, healRatio: 0.25, invuln: true }),
     aiReach: 3.9, aiSkillReach: 4.6, aiRange: 0,
   },
@@ -267,8 +267,8 @@ export const BALANCE = {
   BOSS_RADIUS: 2.3,
   RAID_TIME_LIMIT: 300,
 
-  BOSS_HP: 56000,
-  BOSS_STAGGER_MAX: 4200,
+  BOSS_HP: 88000,
+  BOSS_STAGGER_MAX: 5200,
   GROGGY_TIME: 5.0,
   GROGGY_TAKEN_MULT: 1.5,
   ENRAGE_RATIO: 0.5,
@@ -281,9 +281,9 @@ export const BALANCE = {
   ENRAGE_HOWL_TIME: 1.7,
 
   PARTS: [
-    { id: 'fangs', name: '송곳니', icon: '🦷', dur: 2200 },
-    { id: 'chainArmor', name: '사슬 갑옷', icon: '🛡️', dur: 2600 },
-    { id: 'pawChain', name: '앞발 사슬', icon: '⛓️', dur: 2400 },
+    { id: 'fangs', name: '송곳니', icon: '🦷', dur: 2600 },
+    { id: 'chainArmor', name: '사슬 갑옷', icon: '🛡️', dur: 3000 },
+    { id: 'pawChain', name: '앞발 사슬', icon: '⛓️', dur: 2800 },
   ],
 
   // Boss patterns

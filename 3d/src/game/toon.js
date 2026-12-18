@@ -135,6 +135,9 @@ export function textSprite(parent, lines, {
   }
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  tex.minFilter = THREE.LinearFilter;
+  tex.magFilter = THREE.LinearFilter;
   const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, depthTest: false, fog: false });
   const sp = new THREE.Sprite(mat);
   sp.scale.set(height * W / H, height, 1);

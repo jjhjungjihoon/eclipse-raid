@@ -261,7 +261,7 @@ export class RaidBattle {
         const st = {
           maxHp: Math.round(cls.stats.hp * 0.8), staminaMax: 100, speed: cls.stats.speed * 0.96,
           crit: cls.stats.crit, critMult: cls.stats.critMult, staminaRegen: cls.stats.staminaRegen,
-          defense: Math.min(0.5, cls.stats.defense + 0.08), damageMult: 1.18, skillCooldown: cls.skill.cooldown,
+          defense: Math.min(0.5, cls.stats.defense + 0.08), damageMult: 1.05, skillCooldown: cls.skill.cooldown,
         };
         const f = this._makeFighter({
           id: `ai${i}`, name: mem.name, classId: mem.classId, gender: mem.gender, isPlayer: false,
@@ -1468,7 +1468,7 @@ export class RaidBattle {
       this._aiFaceBoss(f, targetRot);
       ai.attackDelay -= dt;
       if (ai.attackDelay <= 0) {
-        ai.attackDelay = role === 'twinblade' ? 0.12 : role === 'mage' || role === 'archer' ? 0.2 : 0.24;
+        ai.attackDelay = role === 'twinblade' ? 0.2 : role === 'mage' || role === 'archer' ? 0.3 : 0.32;
         this.tryAttack(f);
       }
       return;
@@ -1610,6 +1610,7 @@ export class RaidBattle {
       case 'windup': {
         const pat = boss.pattern;
         if (!pat) { boss.state = 'idle'; break; }
+        pat.t += dt;
         // animations
         const p = clamp(pat.t / pat.windup, 0, 1);
         if (pat.type === 'fan') fen.setMode('bite', p);
@@ -1894,7 +1895,7 @@ export class RaidBattle {
       projectiles: this.projectiles.length, hazards: this.hazards.length,
       floatingCount: this.floating.length,
       brokenParts: [...this.brokenParts],
-      result: this.result ? { win: this.result.win, elapsed: +this.result.elapsed.toFixed(1), mvp: this.result.mvp, brokenParts: this.result.brokenParts, rewards: this.result.rewards } : null,
+      result: this.result ? { win: this.result.win, elapsed: +this.result.elapsed.toFixed(1), revives: this.result.revives, totalDamage: Math.round(this.result.totalDamage), mvp: this.result.mvp, brokenParts: this.result.brokenParts, rewards: this.result.rewards } : null,
     };
   }
 }
