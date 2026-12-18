@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1024" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>⚔️ Eclipse Raid 3D</title>
+  </head>
+  <body>
+    <div id="app">
+      <canvas id="stage"></canvas>
+      <div id="touch-layer"></div>
+      <div id="vignette"></div>
+
+      <!-- Floating combat numbers -->
+      <div id="float-layer"></div>
+
+      <!-- ============ 1. CHARACTER CREATION / LOBBY ============ -->
+      <section id="screen-create" class="screen active" data-testid="screen-create">
+        <div class="create-header">
+          <div class="brand">⚔️ ECLIPSE RAID <span class="brand-3d">3D</span></div>
+          <div class="brand-sub">끊어진 비프로스트 — 미드가르드 전초기지 &amp; 아스가르드 성채 원정</div>
+        </div>
+
+        <aside class="create-left glass">
+          <div class="panel-title">① 캐릭터 생성</div>
+          <label class="field-label" for="input-name">전사 이름</label>
+          <input id="input-name" class="text-input" maxlength="12" placeholder="이름을 입력하세요" value="울프하트" autocomplete="off" />
+
+          <div class="field-label">성별</div>
+          <div class="seg" id="gender-seg">
+            <button type="button" class="seg-btn" data-gender="m">♂ 남성</button>
+            <button type="button" class="seg-btn active" data-gender="f">♀ 여성</button>
+          </div>
+
+          <div class="field-label">직업 <span class="hint-inline">6직업 · 남/여 선택</span></div>
+          <div id="class-grid" class="class-grid"></div>
+
+          <div class="create-actions">
+            <button id="btn-start" class="btn-primary btn-lg">⚔️ 미드가르드로 출발</button>
+          </div>
+        </aside>
+
+        <aside class="create-right glass">
+          <div class="avatar-frame">
+            <img id="avatar-img" alt="아바타" />
+            <div class="avatar-glow"></div>
+          </div>
+          <div id="avatar-name" class="avatar-name"></div>
+          <div id="avatar-role" class="avatar-role"></div>
+          <div id="avatar-desc" class="avatar-desc"></div>
+          <div id="avatar-stats" class="avatar-stats"></div>
+          <div id="avatar-weapon" class="avatar-weapon"></div>
+          <div id="continue-card" class="continue-card hidden">
+            <div class="continue-title">저장된 전사가 있습니다</div>
+            <div id="continue-info" class="continue-info"></div>
+            <button id="btn-continue" class="btn-secondary">▶ 이어하기</button>
+          </div>
+        </aside>
+        <div class="create-hint">왼쪽에서 직업을 고르면 3D 캐릭터가 바로 바뀝니다 · 화면을 드래그해 3D 캐릭터를 돌려 보세요</div>
+      </section>
+
+      <!-- ============ 2. VILLAGE (미드가르드 전초기지) ============ -->
+      <section id="screen-village" class="screen" data-testid="screen-village">
+        <div id="v-hud-char" class="glass v-hud-char">
+          <img id="v-portrait" class="v-portrait" alt="" />
+          <div class="v-char-info">
+            <div class="v-char-name"><span id="v-name"></span> <span id="v-class" class="tag"></span></div>
+            <div class="v-char-sub">💰 <b id="v-gold">0</b> · 🦷 <b id="v-fang">0</b> · ⛓️ <b id="v-chain">0</b> · 🔮 <b id="v-stone">0</b></div>
+            <div class="v-char-sub dim">🗡️ <span id="v-weapon-lev"></span> · 🛡️ <span id="v-armor-lev"></span> · 🧪 <span id="v-potions"></span></div>
+          </div>
+        </div>
+
+        <div class="v-title-wrap">
+          <div class="v-title">🏰 미드가르드 전초기지</div>
+          <div class="v-subtitle">거점에 다가가 상호작용 버튼을 누르세요</div>
+        </div>
+
+        <div id="v-prompt" class="v-prompt hidden">
+          <div class="v-prompt-text"><span id="v-prompt-icon"></span> <b id="v-prompt-name"></b> <span id="v-prompt-desc" class="dim"></span></div>
+          <button id="btn-interact" class="btn-primary btn-interact">상호작용</button>
+        </div>
+
+        <div id="v-joy" class="joy">
+          <div class="joy-base"><div id="v-joy-knob" class="joy-knob"></div></div>
+        </div>
+
+        <div class="v-hint" id="v-hint">왼쪽 조이스틱: 이동 · 오른쪽 드래그: 카메라 회전 · 거점에서 <b>상호작용</b></div>
+
+        <div class="v-menu">
+          <button id="btn-v-char" class="btn-ghost" title="캐릭터 다시 만들기">👤 캐릭터</button>
+        </div>
+      </section>
+
+      <!-- ============ 3. RAID (원정 1 · 사슬 끊긴 펜리르) ============ -->
+      <section id="screen-raid" class="screen" data-testid="screen-raid">
+        <!-- boss HUD -->
+        <div class="boss-hud">
+          <div class="boss-name"><span class="boss-epithet">🐺</span> <b id="boss-name-text">사슬 끊긴 펜리르</b> <span class="boss-epithet">— Fenrir, Unbound</span></div>
+          <div class="boss-bar-wrap">
+            <div class="boss-bar">
+              <div id="boss-hp-fill" class="boss-hp-fill"></div>
+              <div class="boss-phase-mark" title="광폭화 50%"></div>
+              <div id="boss-hp-text" class="bar-text">26,000 / 26,000</div>
+            </div>
+          </div>
+          <div class="boss-subrow">
+            <div class="groggy-wrap"><span class="mini-label">그로기</span>
+              <div class="groggy-bar"><div id="boss-groggy-fill" class="groggy-fill"></div></div>
+            </div>
+            <div id="boss-parts" class="boss-parts"></div>
+            <div id="r-timer" class="r-timer">05:00</div>
+          </div>
+          <div id="boss-telegraph-label" class="boss-telegraph-label"></div>
+        </div>
+
+        <!-- player HUD -->
+        <div class="player-hud glass">
+          <img id="r-portrait" class="r-portrait" alt="" />
+          <div class="r-player-info">
+            <div class="r-player-name"><span id="r-name"></span> <span id="r-class" class="tag"></span><span id="r-shield-badge" class="badge-shield hidden">🛡️ 방벽</span></div>
+            <div class="r-bar hp"><div id="r-hp-fill" class="r-fill"></div><span id="r-hp-text" class="bar-text small"></span></div>
+            <div class="r-bar sta"><div id="r-sta-fill" class="r-fill"></div></div>
+            <div class="r-bar ult"><div id="r-ult-fill" class="r-fill"></div><span class="r-ult-label">궁극기 <b id="r-ult-text">0%</b></span></div>
+          </div>
+        </div>
+
+        <!-- party HUD -->
+        <div id="party-hud" class="party-hud"></div>
+
+        <!-- joystick -->
+        <div id="r-joy" class="joy">
+          <div class="joy-base"><div id="r-joy-knob" class="joy-knob"></div></div>
+        </div>
+
+        <!-- action buttons -->
+        <div class="r-actions">
+          <div class="r-potions">
+            <button id="btn-pot-hp" class="btn-pot" data-action="hp_potion"><span>🧪</span><b id="pot-hp-count">3</b><i>체력</i></button>
+            <button id="btn-pot-sta" class="btn-pot" data-action="stamina_potion"><span>⚡</span><b id="pot-sta-count">2</b><i>스태미나</i></button>
+            <button id="btn-pot-feather" class="btn-pot" data-action="feather"><span>🪶</span><b id="pot-feather-count">1</b><i>부활</i></button>
+          </div>
+          <div class="r-buttons">
+            <button id="btn-ult" class="btn-round btn-ult" data-action="ult"><span class="ico">🌟</span><span class="lbl">궁극기</span><span id="ult-cd"></span></button>
+            <button id="btn-skill" class="btn-round btn-skill" data-action="skill"><span class="ico">💥</span><span class="lbl">스킬</span><span id="skill-cd" class="cd-overlay"></span></button>
+            <button id="btn-dodge" class="btn-round btn-dodge" data-action="dodge"><span class="ico">💨</span><span class="lbl">회피</span></button>
+            <button id="btn-attack" class="btn-round btn-attack" data-action="attack"><span class="ico">⚔️</span><span class="lbl">공격</span></button>
+          </div>
+        </div>
+
+        <!-- toasts / banner -->
+        <div id="r-toasts" class="r-toasts"></div>
+        <div id="r-banner" class="r-banner hidden"></div>
+        <div id="r-revive-prompt" class="r-revive-prompt hidden">
+          <div class="revive-label">동료 부활 중…</div>
+          <div class="revive-bar"><div id="r-revive-fill" class="revive-fill"></div></div>
+        </div>
+      </section>
+
+      <!-- ============ MODAL (대장간 / 잡화상점 / 옷장 / 선착장) ============ -->
+      <div id="modal-root" class="modal-root hidden" data-testid="modal-root">
+        <div class="modal-card glass-strong">
+          <div class="modal-head">
+            <img id="modal-portrait" class="modal-portrait" alt="" />
+            <div class="modal-head-text">
+              <div class="modal-title-row"><span id="modal-icon"></span> <span id="modal-title"></span></div>
+              <div id="modal-dialogue" class="modal-dialogue"></div>
+              <div id="modal-npc" class="modal-npc"></div>
+            </div>
+            <button id="modal-close" class="modal-close" aria-label="닫기">✕</button>
+          </div>
+          <div id="modal-body" class="modal-body"></div>
+          <div id="modal-toast" class="modal-toast"></div>
+        </div>
+      </div>
+
+      <!-- ============ RESULT OVERLAY ============ -->
+      <div id="result-root" class="result-root hidden" data-testid="result-root">
+        <div class="result-card glass-strong">
+          <div id="result-title" class="result-title">원정 성공</div>
+          <div id="result-sub" class="result-sub"></div>
+          <div id="result-body" class="result-body"></div>
+          <div class="result-actions">
+            <button id="btn-return-village" class="btn-primary btn-lg">🏰 마을로 귀환</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Loading -->
+      <div id="loading" class="loading">
+        <div class="loading-box">
+          <div class="loading-logo">⚔️ ECLIPSE RAID <span>3D</span></div>
+          <div class="loading-bar"><div id="loading-fill" class="loading-fill"></div></div>
+          <div id="loading-text" class="loading-text">아스가르드로 가는 비프로스트를 잇는 중…</div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

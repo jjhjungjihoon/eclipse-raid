@@ -8,6 +8,9 @@ name: ⚔️ Build Android APK · Eclipse Raid
 on:
   push:
     branches: [main]
+    paths-ignore:
+      - '3d/**'
+      - '.github/workflows/android-build.yml'
   workflow_dispatch:
 
 permissions:

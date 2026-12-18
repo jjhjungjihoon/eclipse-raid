@@ -1,0 +1,7 @@
+{
+  "appId": "com.eclipse.raid3d",
+  "appName": "Eclipse Raid 3D",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" },
+  "android": { "backgroundColor": "#0b1024", "allowMixedContent": false }
+}

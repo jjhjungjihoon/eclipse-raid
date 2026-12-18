@@ -1,0 +1,140 @@
+name: ⚔️ Build Eclipse Raid 3D APK
+
+# Eclipse Raid 3D (Three.js + Vite + Capacitor Android)
+#  - 3d/** 변경 푸시 또는 Actions 탭의 Run workflow 로 실행
+#  - npm ci → vite build → cap add android → patch-android → gradlew assembleDebug
+#  - 성공 시 Artifact(eclipse-raid-3d-debug-apk) + Release v0.2.0-3d 에 APK 첨부
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '3d/**'
+      - '.github/workflows/build-3d.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eclipse-raid-3d-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-3d:
+    name: Build 3D Web + Debug APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - name: 📥 Checkout
+        uses: actions/checkout@v4
+
+      - name: 🟢 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: 3d/package-lock.json
+
+      - name: 📦 Install npm deps
+        working-directory: 3d
+        run: npm ci --no-audit --no-fund
+
+      - name: 🏗️ Vite build (Three.js 3D bundle → dist/)
+        working-directory: 3d
+        run: npm run build
+
+      - name: 📱 Capacitor Android 플랫폼 추가
+        working-directory: 3d
+        run: npx cap add android
+
+      - name: 🩹 Android 패치 (sensorLandscape · 풀스크린 · 아이콘/스플래시 · 버전)
+        working-directory: 3d
+        run: node scripts/patch-android.mjs
+
+      - name: 🔄 웹 자산 동기화 (dist → android assets)
+        working-directory: 3d
+        run: npx cap sync android
+
+      - name: ☕ Java 21 (Capacitor 7 요구)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: 🤖 Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''
+
+      - name: 📦 SDK 패키지 · 라이선스 (platform 35 / build-tools 35)
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platform-tools" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+
+      - name: 🔧 gradlew 권한
+        working-directory: 3d/android
+        run: chmod +x gradlew
+
+      - name: 🔨 assembleDebug
+        working-directory: 3d/android
+        run: ./gradlew --no-daemon assembleDebug
+
+      - name: 📦 APK 파일명 정리
+        working-directory: 3d
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "eclipse-raid-v0.2.0-3d-debug.apk"
+          ls -la eclipse-raid-v0.2.0-3d-debug.apk
+          echo "APK_SIZE=$(stat -c%s eclipse-raid-v0.2.0-3d-debug.apk)" >> "$GITHUB_ENV"
+          cd dist && zip -qr ../eclipse-raid-3d-web-preview.zip . && cd ..
+
+      - name: 📤 APK 아티팩트 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: eclipse-raid-3d-debug-apk
+          path: 3d/eclipse-raid-v0.2.0-3d-debug.apk
+          retention-days: 30
+
+      - name: 📤 웹 프리뷰(dist) 아티팩트 업로드
+        uses: actions/upload-artifact@v4
+        with:
+          name: eclipse-raid-3d-web-preview
+          path: 3d/eclipse-raid-3d-web-preview.zip
+          retention-days: 30
+
+      - name: 🚀 GitHub Release (v0.2.0-3d) 에 APK 첨부
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v0.2.0-3d
+          name: "Eclipse Raid v0.2.0-3d — Three.js 3D 액션 RPG (마을 + 펜리르 레이드)"
+          prerelease: false
+          make_latest: true
+          body: |
+            ## ⚔️ Eclipse Raid v0.2.0-3d — Three.js 3D 액션 RPG
+
+            순수 2D 네이티브 프로토타입(v0.1.0-proto)을 **Three.js 3D 액션 RPG**로 전면 개편한 버전입니다.
+            **Capacitor Android APK**(가로 고정 `sensorLandscape`, 풀스크린) + **웹 프리뷰(dist)** 로 동작합니다.
+
+            ### 🏰 시작하면 바로 3D 마을 광장 (미드가르드 전초기지)
+            - 캐릭터 생성: 이름 · **6직업**(대검 전사/여전사 · 쌍검 어쌔신 · 배틀 메이지 · 궁수 · 방패 탱커 · 전투 성직자) · 남/여 선택
+            - 좌측 조이스틱 이동 · 우측 드래그 3D 카메라 회전
+            - 4개 거점:
+              1. 🔨 **대장간** — 보스 전리품(펜리르의 송곳니 · 끊어진 사슬 · 어둠의 마정석) + 골드로 직업 전용 무기 & 공용 방어구 제작/강화(+1~+5)
+              2. 🧪 **잡화상점** — 체력 포션 · 스태미나 물약 · 부활 깃털 (전투 중 HUD 버튼으로 사용)
+              3. 👗 **옷장** — 무기 스킨(직업별 5종) · 갑옷 컬러 테마 6종 · 날개/오라 8종 → 3D 캐릭터에 즉시 반영
+              4. ⛵ **선착장** — 원정 1 · 사슬 끊긴 펜리르 선택, 솔로/4인 AI 파티(파티 코드 시뮬레이션) 출격
+
+            ### 🐺 3D 레이드 — 원정 1 · 아스가르드 성채 폐허 「사슬 끊긴 펜리르」
+            - **3D 관절 애니메이션**: 플레이어·AI 동료 3인(머리·몸통·양팔·양다리·직업별 무기·망토·날개/오라)이 걷기/달리기·대기 호흡·공격 콤보·구르기·피격·쓰러짐·부활 모션을 실제 관절 움직임으로 수행 (셀 셰이딩 + 아웃라인)
+            - **펜리르 3D 관절 모델**: 몸통·머리·턱·네 다리·꼬리·송곳니·사슬 갑옷·앞발 사슬 — 달리기·물기·앞발 내려찍기·돌진·울부짖음 애니메이션
+            - 3D 붉은 장판 예고(부채꼴 사슬 물어뜯기 · 원형 파멸의 할퀴기 · 돌진 레인 · 2페이즈 사냥감 표식)
+            - **부위 파괴 3곳**(송곳니 · 사슬 갑옷 · 앞발 사슬), **그로기 게이지**, **50% 광폭화**, 4인 AI 동료의 3D 이동·장판 회피·공격·쓰러진 아군 부활
+            - 클리어 시 골드 + 전리품 → 마을 귀환 → 대장간 제작/강화로 이어지는 순환 루프
+
+            ### 📲 설치
+            `eclipse-raid-v0.2.0-3d-debug.apk` (Android 6.0+ / API 23+, debug 서명 · 테스트용 · 패키지 `com.eclipse.raid3d`)
+
+            > 파티 코드는 서버 없이 기기 로컬에서 시뮬레이션되며, 빈 자리는 AI 동료가 채웁니다.
+          files: 3d/eclipse-raid-v0.2.0-3d-debug.apk
+          fail_on_unmatched_files: true
