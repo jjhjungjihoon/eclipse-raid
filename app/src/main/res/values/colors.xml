@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_deep">#0B0A16</color>
+    <color name="bg_panel">#E615122A</color>
+    <color name="panel_stroke">#5A4A8E</color>
+    <color name="gold">#F0C36A</color>
+    <color name="gold_dim">#B8934A</color>
+    <color name="text_main">#F2EEFF</color>
+    <color name="text_sub">#B9B2D6</color>
+    <color name="violet">#9A6BFF</color>
+    <color name="cyan">#6FD8FF</color>
+    <color name="danger">#FF4D5E</color>
+    <color name="good">#6FE3A0</color>
+</resources>

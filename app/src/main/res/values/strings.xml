@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Eclipse Raid</string>
+    <string name="app_title">ECLIPSE RAID</string>
+    <string name="app_tagline">끊어진 비프로스트 — 아스가르드 성채 원정</string>
+    <string name="app_version">v0.1.0-proto · 1차 네이티브 프로토타입</string>
+    <string name="prologue">라그나로크가 신들을 삼킨 뒤, 무지개다리 비프로스트는 두 동강 났다.\n버려진 미드가르드의 전사들이 끊어진 다리를 건너 아스가르드 성채로 향한다.\n신화의 유물을 손에 넣어라 — 폐허의 문을 지키는 것은, 사슬을 끊고 풀려난 거대 늑대 ‘펜리르’다.</string>
+    <string name="stage_name">원정 1 · 아스가르드 성채 폐허</string>
+    <string name="boss_name">사슬 끊긴 펜리르</string>
+    <string name="boss_epithet">Fenrir, Unbound</string>
+    <string name="boss_subtitle">아스가르드 성채 폐허를 지키는 거대 늑대 괴수 — 부위 파괴: 송곳니 · 사슬 갑옷</string>
+    <string name="btn_sortie">즉시 출격 — 4인 파티 레이드</string>
+    <string name="btn_party">파티 방</string>
+    <string name="btn_class">직업 선택</string>
+    <string name="btn_wardrobe">옷장 · 장비</string>
+    <string name="btn_back">← 뒤로</string>
+    <string name="class_select_title">직업 선택</string>
+    <string name="class_select_sub">원정대에 합류할 전사를 선택하세요 — 파티에는 항상 탱커 · 근접 딜러 · 원거리 딜러가 함께합니다.</string>
+    <string name="wardrobe_title">옷장 · 아바타 꾸미기</string>
+    <string name="wardrobe_sub">무기 스킨 · 갑옷 컬러 테마 · 날개/오라를 바꾸면 로비 초상화와 전장의 캐릭터에 즉시 반영됩니다.</string>
+    <string name="party_title">파티 방 — 원정대 결성</string>
+    <string name="party_note">프로토타입 안내: 서버 없이 이 기기 안에서 방을 열고 코드로 입장합니다. 빈 자리는 AI 용병이 채워 4인 레이드가 바로 시작됩니다.</string>
+</resources>
